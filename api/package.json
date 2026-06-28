@@ -6,7 +6,11 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "db:migrate": "node src/db/migrate.js"
+    "dev:clean": "docker compose up -d && node src/db/migrate.js && node --watch src/index.js",
+    "db:migrate": "node src/db/migrate.js",
+    "test": "jest",
+    "test:unit": "jest tests/unit",
+    "test:integration": "jest tests/integration"
   },
   "keywords": ["express", "postgresql", "music", "events"],
   "license": "MIT",
@@ -14,5 +18,9 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
   }
 }

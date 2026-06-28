@@ -1,0 +1,211 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Gigs CSV Import",
+    "description": "Seed the Gigs API from the \"Gigs 🤘 - Sheet1.csv\" spreadsheet.\n\nRun the three requests in order on a fresh database (or after clearing users, events, and tickets):\n1. Bulk Create Users\n2. Bulk Create Events\n3. Bulk Create Tickets\n\nSteps 1 and 2 save ID maps to collection variables. Step 3 builds the ticket payload from the CSV rows automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "userMap",
+      "value": "{}"
+    },
+    {
+      "key": "eventMap",
+      "value": "{}"
+    }
+  ],
+  "item": [
+    {
+      "name": "CSV Import",
+      "item": [
+        {
+          "name": "1. Bulk Create Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Users created\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "const userMap = {};",
+                  "data.users.forEach((user) => {",
+                  "    if (user.first_name === \"Tom\") {",
+                  "        userMap[\"Tom Lam\"] = user.id;",
+                  "    } else {",
+                  "        userMap[user.first_name] = user.id;",
+                  "    }",
+                  "});",
+                  "pm.collectionVariables.set(\"userMap\", JSON.stringify(userMap));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"users\": [\n        {\n            \"first_name\": \"Candice\",\n            \"last_name\": \"Unknown\",\n            \"email\": \"candice@example.com\"\n        },\n        {\n            \"first_name\": \"Damien\",\n            \"last_name\": \"Unknown\",\n            \"email\": \"damien@example.com\"\n        },\n        {\n            \"first_name\": \"Eleri\",\n            \"last_name\": \"Unknown\",\n            \"email\": \"eleri@example.com\"\n        },\n        {\n            \"first_name\": \"Jeremy\",\n            \"last_name\": \"Bereszkowski\",\n            \"email\": \"j.beresh@hotmail.com\"\n        },\n        {\n            \"first_name\": \"Michelle\",\n            \"last_name\": \"Unknown\",\n            \"email\": \"michelle@example.com\"\n        },\n        {\n            \"first_name\": \"Tom\",\n            \"last_name\": \"Lam\",\n            \"email\": \"tom.lam@example.com\"\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "bulk"
+              ]
+            },
+            "description": "Creates users referenced in the CSV ticket sheet: Candice, Damien, Eleri, Jeremy, Michelle, and Tom Lam."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Bulk Create Events",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Events created\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "const eventMap = {};",
+                  "data.events.forEach((event) => {",
+                  "    eventMap[event.name] = event.id;",
+                  "});",
+                  "pm.collectionVariables.set(\"eventMap\", JSON.stringify(eventMap));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"events\": [\n        {\n            \"name\": \"M87\",\n            \"location\": \"Second Story Studios\",\n            \"event_at\": \"2026-06-19T19:00:00\",\n            \"website_link\": \"https://ra.co/events/2450366?utm_source=m87.au&utm_medium=website&utm_campaign=event_m028&utm_content=ticket_cta\",\n            \"spotify_link\": null\n        },\n        {\n            \"name\": \"6 Sense\",\n            \"location\": \"Lakeside Pavilion\",\n            \"event_at\": \"2026-07-04T19:00:00\",\n            \"website_link\": \"https://megatix.com.au/events/6sense\",\n            \"spotify_link\": \"https://open.spotify.com/artist/2dPsIUgqi2kTYEJHoDGaJN?si=c9mBmeyPS4K9CFh_410b2g\"\n        },\n        {\n            \"name\": \"Ministry of Sound\",\n            \"location\": \"The Timber Yard\",\n            \"event_at\": \"2026-07-18T19:00:00\",\n            \"website_link\": \"https://www.moshtix.com.au/v2/event/ministry-of-sound-testament-2026-melbourne-00s-session/190869\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/31KuRHgjpEsv59Um3Zrx8z?si=fe6f305c67394e77\"\n        },\n        {\n            \"name\": \"Club Angel\",\n            \"location\": \"The Timber Yard\",\n            \"event_at\": \"2026-08-28T19:00:00\",\n            \"website_link\": \"https://www.moshtix.com.au/v2/event/club-angel/194905\",\n            \"spotify_link\": \"https://open.spotify.com/artist/1reJK6xw6Lu0r1PMoTUTDj?si=BUVysz9LRuK6GCKazGID6g\"\n        },\n        {\n            \"name\": \"Polyamor\",\n            \"location\": \"TBD\",\n            \"event_at\": \"2026-09-05T19:00:00\",\n            \"website_link\": \"https://www.eventbrite.com.au/e/polyamor-melbourne-2026-tickets-1986951781265\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/2Fl4lXdAV4mTyRk6KVIOec?si=5d22f4c4bf114733\"\n        },\n        {\n            \"name\": \"Restricted\",\n            \"location\": \"Graham St Bridge\",\n            \"event_at\": \"2026-09-19T19:00:00\",\n            \"website_link\": \"https://megatix.com.au/events/restricted-melbourne-saturday\",\n            \"spotify_link\": \"https://open.spotify.com/artist/7mx6iGwPF157vXwYcl1DQ3?si=xPZaeAuVQ6qyrtxzb4p0og\"\n        },\n        {\n            \"name\": \"F2F\",\n            \"location\": \"PICA\",\n            \"event_at\": \"2026-09-24T19:00:00\",\n            \"website_link\": \"https://www.eventbrite.com.au/e/240kmh-f2f-melbourne-september-2026-tickets-1988138282121\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/5l50M9D9QygJXGeZuWGqMT?si=fcb71b8176c84026\"\n        },\n        {\n            \"name\": \"A3 Festival\",\n            \"location\": \"Lardner Park\",\n            \"event_at\": \"2026-11-27T19:00:00\",\n            \"website_link\": \"https://a3festival.com/\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/1cBwde85Xi3Co4iw5pSnDS?si=aff1c2d0c3c2407c\"\n        },\n        {\n            \"name\": \"Tomorrowland Core\",\n            \"location\": \"Flemington Racecourse\",\n            \"event_at\": \"2026-11-28T19:00:00\",\n            \"website_link\": \"https://www.core.world/events/core-melbourne\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/23uZjbW6kVdBqwMDDpG9ZS?si=676a7dfd13d1485c\"\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "bulk"
+              ]
+            },
+            "description": "Creates the 9 events from the CSV (dates and costs). Locations and links are taken from the existing Gigs API collection."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Bulk Create Tickets",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const userMap = JSON.parse(pm.collectionVariables.get(\"userMap\") || \"{}\");",
+                  "const eventMap = JSON.parse(pm.collectionVariables.get(\"eventMap\") || \"{}\");",
+                  "const costByEvent = {\"M87\":45,\"6 Sense\":67.45,\"Ministry of Sound\":129.95,\"Club Angel\":70.63,\"Polyamor\":103.48,\"Restricted\":155,\"F2F\":125.92,\"A3 Festival\":360,\"Tomorrowland Core\":231};",
+                  "const rows = [{\"event\":\"M87\",\"owner\":\"Michelle\",\"holder\":\"Michelle\",\"paid\":true},{\"event\":\"M87\",\"owner\":\"Michelle\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"6 Sense\",\"owner\":\"Jeremy\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"6 Sense\",\"owner\":\"Jeremy\",\"holder\":\"Eleri\",\"paid\":false},{\"event\":\"6 Sense\",\"owner\":\"Jeremy\",\"holder\":\"Michelle\",\"paid\":true},{\"event\":\"6 Sense\",\"owner\":\"Jeremy\",\"holder\":\"Tom Lam\",\"paid\":false},{\"event\":\"Ministry of Sound\",\"owner\":\"Eleri\",\"holder\":\"Eleri\",\"paid\":true},{\"event\":\"Ministry of Sound\",\"owner\":\"Eleri\",\"holder\":\"Jeremy\",\"paid\":false},{\"event\":\"Club Angel\",\"owner\":\"Jeremy\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"Club Angel\",\"owner\":\"Jeremy\",\"holder\":\"Eleri\",\"paid\":false},{\"event\":\"Club Angel\",\"owner\":\"Jeremy\",\"holder\":\"Michelle\",\"paid\":true},{\"event\":\"Club Angel\",\"owner\":\"Jeremy\",\"holder\":\"-\",\"paid\":false},{\"event\":\"Polyamor\",\"owner\":\"Eleri\",\"holder\":\"Eleri\",\"paid\":true},{\"event\":\"Polyamor\",\"owner\":\"Eleri\",\"holder\":\"Jeremy\",\"paid\":false},{\"event\":\"Restricted\",\"owner\":\"Damien\",\"holder\":\"Damien\",\"paid\":true},{\"event\":\"Restricted\",\"owner\":\"Damien\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"F2F\",\"owner\":\"Jeremy\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"F2F\",\"owner\":\"Jeremy\",\"holder\":\"Eleri\",\"paid\":false},{\"event\":\"F2F\",\"owner\":\"Jeremy\",\"holder\":\"Michelle\",\"paid\":true},{\"event\":\"F2F\",\"owner\":\"Jeremy\",\"holder\":\"Damien\",\"paid\":false},{\"event\":\"F2F\",\"owner\":\"Jeremy\",\"holder\":\"Candice\",\"paid\":false},{\"event\":\"F2F\",\"owner\":\"Jeremy\",\"holder\":\"Tom Lam\",\"paid\":false},{\"event\":\"A3 Festival\",\"owner\":\"Jeremy\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"A3 Festival\",\"owner\":\"Jeremy\",\"holder\":\"Eleri\",\"paid\":true},{\"event\":\"A3 Festival\",\"owner\":\"Jeremy\",\"holder\":\"-\",\"paid\":false},{\"event\":\"Tomorrowland Core\",\"owner\":\"Jeremy\",\"holder\":\"Jeremy\",\"paid\":true},{\"event\":\"Tomorrowland Core\",\"owner\":\"Jeremy\",\"holder\":\"Michelle\",\"paid\":false},{\"event\":\"Tomorrowland Core\",\"owner\":\"Jeremy\",\"holder\":\"-\",\"paid\":false},{\"event\":\"Tomorrowland Core\",\"owner\":\"Jeremy\",\"holder\":\"-\",\"paid\":false},{\"event\":\"Tomorrowland Core\",\"owner\":\"Jeremy\",\"holder\":\"-\",\"paid\":false},{\"event\":\"Tomorrowland Core\",\"owner\":\"Jeremy\",\"holder\":\"-\",\"paid\":false}];",
+                  "",
+                  "const tickets = rows.map(({ event, owner, holder, paid }) => {",
+                  "    const ownerKey = owner;",
+                  "    const holderKey = holder === \"-\" ? null : holder;",
+                  "    const eventId = eventMap[event];",
+                  "    const ownerId = userMap[ownerKey];",
+                  "    if (!eventId) throw new Error(`Missing event ID for \"${event}\". Run step 2 first.`);",
+                  "    if (!ownerId) throw new Error(`Missing user ID for owner \"${owner}\". Run step 1 first.`);",
+                  "    if (holderKey && !userMap[holderKey]) throw new Error(`Missing user ID for holder \"${holder}\". Run step 1 first.`);",
+                  "    return {",
+                  "        event_id: eventId,",
+                  "        owner_id: ownerId,",
+                  "        holder_id: holderKey ? userMap[holderKey] : null,",
+                  "        cost: costByEvent[event],",
+                  "        has_paid: paid,",
+                  "    };",
+                  "});",
+                  "",
+                  "pm.request.body.raw = JSON.stringify({ tickets }, null, 4);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Tickets created\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tickets\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tickets",
+                "bulk"
+              ]
+            },
+            "description": "Creates all 31 ticket rows from the CSV. The pre-request script maps event and user names to IDs captured in steps 1 and 2. Holder \"-\" means no holder assigned (null)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

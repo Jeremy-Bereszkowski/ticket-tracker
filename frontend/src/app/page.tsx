@@ -1,4 +1,5 @@
-import EventDashboard from "@/components/EventDashboard";
+import { Suspense } from "react";
+import DashboardShell from "@/components/DashboardShell";
 import { getEvents } from "@/lib/api";
 import type { Event } from "@/types/event";
 
@@ -15,32 +16,42 @@ export default async function Home() {
         : "Unable to load events from the API.";
   }
 
-  console.log(events);
+  if (error) {
+    return (
+      <div className="flex h-full min-h-0 flex-1 flex-col">
+        <header className="glass-panel m-3 rounded-3xl px-4 py-4 pr-36 sm:px-6 sm:py-5 sm:pr-6">
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-2xl">
+            Gigs 🤘
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            A safe space for fun
+          </p>
+        </header>
 
-  return (
-    <div className="flex h-full min-h-0 flex-1 flex-col bg-zinc-100">
-      <header className="border-b border-zinc-200 bg-white px-6 py-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
-          Ticket Tracker
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500">
-          Events from the Express API
-        </p>
-      </header>
-
-      {error ? (
-        <div className="flex flex-1 items-center justify-center p-8">
-          <div className="max-w-md rounded-lg border border-red-200 bg-red-50 px-6 py-5 text-center">
-            <p className="font-medium text-red-800">Could not load events</p>
-            <p className="mt-2 text-sm text-red-700">{error}</p>
-            <p className="mt-3 text-sm text-red-600">
+        <div className="flex flex-1 items-center justify-center p-4 sm:p-8">
+          <div className="glass-card max-w-md rounded-3xl px-4 py-4 text-center sm:px-6 sm:py-5">
+            <p className="font-medium text-red-600 dark:text-red-300">
+              Could not load events
+            </p>
+            <p className="mt-2 text-sm text-red-500 dark:text-red-400">{error}</p>
+            <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
               Make sure the API is running on port 3000.
             </p>
           </div>
         </div>
-      ) : (
-        <EventDashboard events={events} />
-      )}
-    </div>
+      </div>
+    );
+  }
+
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-full min-h-0 flex-1 items-center justify-center">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
+        </div>
+      }
+    >
+      <DashboardShell events={events} />
+    </Suspense>
   );
 }

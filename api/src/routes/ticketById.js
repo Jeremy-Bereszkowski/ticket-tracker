@@ -8,7 +8,7 @@ const TICKET_COLUMNS = `
 `;
 
 function validateUserId(value, fieldName, required = false) {
-  if (value === undefined) {
+  if (value === undefined || value === null) {
     return required ? `${fieldName} is required and must be a positive integer` : null;
   }
 
@@ -34,7 +34,7 @@ function validateBulkTicketCreate(body) {
     errors.push(ownerError);
   }
 
-  const holderError = validateUserId(holder_id, 'holder_id', true);
+  const holderError = validateUserId(holder_id, 'holder_id', false);
   if (holderError) {
     errors.push(holderError);
   }
@@ -119,7 +119,7 @@ router.post('/bulk', async (req, res, next) => {
       [
         tickets.map((ticket) => ticket.event_id),
         tickets.map((ticket) => ticket.owner_id),
-        tickets.map((ticket) => ticket.holder_id),
+        tickets.map((ticket) => ticket.holder_id ?? null),
         tickets.map((ticket) => ticket.cost),
         tickets.map((ticket) => ticket.has_paid ?? false),
       ]

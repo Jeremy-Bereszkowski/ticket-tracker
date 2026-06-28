@@ -743,7 +743,6 @@ components:
         - id
         - event_id
         - owner_id
-        - holder_id
         - cost
         - has_paid
         - created_at
@@ -761,6 +760,7 @@ components:
           example: 1
         holder_id:
           type: integer
+          nullable: true
           description: User attending the event
           example: 1
         cost:
@@ -780,7 +780,7 @@ components:
 
     TicketInput:
       type: object
-      required: [owner_id, holder_id, cost]
+      required: [owner_id, cost]
       properties:
         owner_id:
           type: integer
@@ -788,6 +788,7 @@ components:
           example: 1
         holder_id:
           type: integer
+          nullable: true
           minimum: 1
           example: 1
         cost:
@@ -829,6 +830,7 @@ components:
           minimum: 1
         holder_id:
           type: integer
+          nullable: true
           minimum: 1
         cost:
           type: number

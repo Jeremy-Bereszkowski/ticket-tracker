@@ -1,4 +1,13 @@
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+const WEEKDAYS_LONG = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
 const MONTHS_SHORT = [
   "Jan",
   "Feb",
@@ -53,6 +62,15 @@ export function eventDateKey(eventAt: string): string {
   return datePart;
 }
 
+export function isUpcomingEvent(eventAt: string, onOrAfterDateKey: string): boolean {
+  return eventDateKey(eventAt) >= onOrAfterDateKey;
+}
+
+export function formatEventTime(eventAt: string): string {
+  const { hours, minutes } = parseEventAt(eventAt);
+  return formatTime12Hour(hours, minutes);
+}
+
 export function formatEventDateTime(eventAt: string): string {
   const { year, month, day, hours, minutes } = parseEventAt(eventAt);
   const weekday = WEEKDAYS[new Date(year, month - 1, day).getDay()];
@@ -63,6 +81,14 @@ export function formatEventDateTime(eventAt: string): string {
 
 export function formatMonthLabel(year: number, month: number): string {
   return `${MONTHS_LONG[month]} ${year}`;
+}
+
+export function formatDateHeading(dateKey: string): string {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const weekday = WEEKDAYS_LONG[new Date(year, month - 1, day).getDay()];
+  const monthLabel = MONTHS_SHORT[month - 1];
+
+  return `${weekday}, ${monthLabel} ${day}, ${year}`;
 }
 
 export function toDateKey(date: Date): string {

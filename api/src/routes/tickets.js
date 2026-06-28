@@ -8,7 +8,7 @@ const TICKET_COLUMNS = `
 `;
 
 function validateUserId(value, fieldName, required = true) {
-  if (value === undefined) {
+  if (value === undefined || value === null) {
     return required ? `${fieldName} is required and must be a positive integer` : null;
   }
 
@@ -29,7 +29,7 @@ function validateTicketBody(body, partial = false) {
     errors.push(ownerError);
   }
 
-  const holderError = validateUserId(holder_id, 'holder_id', !partial);
+  const holderError = validateUserId(holder_id, 'holder_id', false);
   if (holderError) {
     errors.push(holderError);
   }
@@ -75,7 +75,7 @@ router.post('/', async (req, res, next) => {
     return res.status(400).json({ error: 'Validation failed', details: errors });
   }
 
-  const { owner_id, holder_id, cost, has_paid = false } = req.body;
+  const { owner_id, holder_id = null, cost, has_paid = false } = req.body;
 
   try {
     if (!(await eventExists(req.params.eventId))) {

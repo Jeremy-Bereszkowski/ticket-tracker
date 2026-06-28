@@ -1,0 +1,573 @@
+{
+  "info": {
+    "_postman_id": "0853052e-9117-48e8-b93d-dd1d46f54b40",
+    "name": "Gigs API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "17575459"
+  },
+  "item": [
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events"
+              ]
+            },
+            "description": "Generated from cURL: curl --request GET --url '{{baseUrl}}/api/events'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl --request GET --url '{{baseUrl}}/api/events/:id'"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"\",\"location\":\"\",\"event_date\":\"\",\"event_time\":\"\",\"ticket_cost\":0,\"website_link\":null,\"spotify_link\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events"
+              ]
+            },
+            "description": "Generated from cURL: curl --request POST --url '{{baseUrl}}/api/events' --header 'Content-Type: application/json' --data '{\"name\":\"\",\"location\":\"\",\"event_date\":\"\",\"event_time\":\"\",\"ticket_cost\":0,\"website_link\":null,\"spotify_link\":null}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"\",\"location\":\"\",\"event_date\":\"\",\"event_time\":\"\",\"ticket_cost\":0,\"website_link\":null,\"spotify_link\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl --request PUT --url '{{baseUrl}}/api/events/:id' --header 'Content-Type: application/json' --data '{\"name\":\"\",\"location\":\"\",\"event_date\":\"\",\"event_time\":\"\",\"ticket_cost\":0,\"website_link\":null,\"spotify_link\":null}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl --request DELETE --url '{{baseUrl}}/api/events/:id'"
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Create Events",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"events\": [\n        {\n            \"name\": \"M87\",\n            \"event_date\": \"2026-06-19\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"Second Story Studios\",\n            \"website_link\": \"https://ra.co/events/2450366?utm_source=m87.au&utm_medium=website&utm_campaign=event_m028&utm_content=ticket_cta\",\n            \"spotify_link\": \"\"\n        },\n        {\n            \"name\": \"6 Sense\",\n            \"event_date\": \"2026-07-04\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"Lakeside Pavilion\",\n            \"website_link\": \"https://megatix.com.au/events/6sense\",\n            \"spotify_link\": \"https://open.spotify.com/artist/2dPsIUgqi2kTYEJHoDGaJN?si=c9mBmeyPS4K9CFh_410b2g\"\n        },\n        {\n            \"name\": \"Ministry of Sound\",\n            \"event_date\": \"2026-07-18\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"The Timber Yard\",\n            \"website_link\": \"https://www.moshtix.com.au/v2/event/ministry-of-sound-testament-2026-melbourne-00s-session/190869\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/31KuRHgjpEsv59Um3Zrx8z?si=fe6f305c67394e77\"\n        },\n        {\n            \"name\": \"Club Angel\",\n            \"event_date\": \"2026-08-28\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"The Timber Yard\",\n            \"website_link\": \"https://www.moshtix.com.au/v2/event/club-angel/194905\",\n            \"spotify_link\": \"https://open.spotify.com/artist/1reJK6xw6Lu0r1PMoTUTDj?si=BUVysz9LRuK6GCKazGID6g\"\n        },\n        {\n            \"name\": \"Polyamor\",\n            \"event_date\": \"2026-09-05\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"TBD\",\n            \"website_link\": \"https://www.eventbrite.com.au/e/polyamor-melbourne-2026-tickets-1986951781265\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/2Fl4lXdAV4mTyRk6KVIOec?si=5d22f4c4bf114733-\"\n        },\n        {\n            \"name\": \"Restricted\",\n            \"event_date\": \"2026-09-19\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"Graham St Bridge\",\n            \"website_link\": \"https://megatix.com.au/events/restricted-melbourne-saturday\",\n            \"spotify_link\": \"https://open.spotify.com/artist/7mx6iGwPF157vXwYcl1DQ3?si=xPZaeAuVQ6qyrtxzb4p0og\"\n        },\n        {\n            \"name\": \"F2F\",\n            \"event_date\": \"2026-09-24\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"PICA\",\n            \"website_link\": \"https://www.eventbrite.com.au/e/240kmh-f2f-melbourne-september-2026-tickets-1988138282121\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/5l50M9D9QygJXGeZuWGqMT?si=fcb71b8176c84026\"\n        },\n        {\n            \"name\": \"A3 Festival\",\n            \"event_date\": \"2026-11-27\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"Lardner Park\",\n            \"website_link\": \"https://a3festival.com/\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/1cBwde85Xi3Co4iw5pSnDS?si=aff1c2d0c3c2407c\"\n        },\n        {\n            \"name\": \"Tomorrowland Core\",\n            \"event_date\": \"2026-11-28\",\n            \"event_time\": \"19:00:00\",\n            \"location\": \"Flemington Racecourse\",\n            \"website_link\": \"https://www.core.world/events/core-melbourne\",\n            \"spotify_link\": \"https://open.spotify.com/playlist/23uZjbW6kVdBqwMDDpG9ZS?si=676a7dfd13d1485c\"\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                "bulk"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{baseUrl}}/api/events/bulk -H \"Content-Type: application/json\" -d '{\"events\":[{\"name\":\"Summer Music Festival\",\"location\":\"Central Park, New York\",\"event_date\":\"2026-07-15\",\"event_time\":\"18:00\",\"ticket_cost\":75.00,\"website_link\":\"https://example.com/summer-fest\",\"spotify_link\":\"https://open.spotify.com/playlist/example\"},{\"name\":\"Jazz Night\",\"location\":\"Blue Note, Chicago\",\"event_date\":\"2026-08-20\",\"event_time\":\"20:00\",\"ticket_cost\":45.00}]}'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Get Event Tickets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/:eventId/tickets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":eventId",
+                "tickets"
+              ],
+              "variable": [
+                {
+                  "key": "eventId"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/api/events/:eventId/tickets\""
+          },
+          "response": []
+        },
+        {
+          "name": "Create Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"owner\":\"\",\"holder\":\"\",\"cost\":0,\"has_paid\":false}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events/:eventId/tickets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":eventId",
+                "tickets"
+              ],
+              "variable": [
+                {
+                  "key": "eventId"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"{{baseUrl}}/api/events/:eventId/tickets\" -H \"Content-Type: application/json\" -d '{\"owner\":\"\",\"holder\":\"\",\"cost\":0,\"has_paid\":false}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Ticket",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tickets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/api/tickets/:id\""
+          },
+          "response": []
+        },
+        {
+          "name": "Update Ticket",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"owner\":\"\",\"holder\":\"\",\"cost\":0,\"has_paid\":false}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tickets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT \"{{baseUrl}}/api/tickets/:id\" -H \"Content-Type: application/json\" -d '{\"owner\":\"\",\"holder\":\"\",\"cost\":0,\"has_paid\":false}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Ticket",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tickets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"{{baseUrl}}/api/tickets/:id\""
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Create Tickets",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tickets\":[{\"event_id\":1,\"owner_id\":1,\"holder_id\":1,\"cost\":75.00,\"has_paid\":true},{\"event_id\":1,\"owner_id\":2,\"holder_id\":2,\"cost\":75.00,\"has_paid\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tickets",
+                "bulk"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{baseUrl}}/api/tickets/bulk -H \"Content-Type: application/json\" -d '{\"tickets\":[{\"event_id\":1,\"owner_id\":1,\"holder_id\":1,\"cost\":75.00,\"has_paid\":true},{\"event_id\":1,\"owner_id\":2,\"holder_id\":2,\"cost\":75.00,\"has_paid\":false}]}'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl --request GET --url '{{baseUrl}}/api/users'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl --request GET --url '{{baseUrl}}/api/users/:id'"
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"first_name\": \"Jeremy\",\n    \"last_name\": \"Bereszkowski\",\n    \"email\": \"j.beresh@hotmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl --request POST --url '{{baseUrl}}/api/users' --header 'Content-Type: application/json' --data '{\"first_name\": \"\",\"last_name\": \"\",\"email\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"first_name\": \"\",\"last_name\": \"\",\"email\": \"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl --request PUT --url '{{baseUrl}}/api/users/:id' --header 'Content-Type: application/json' --data '{\"first_name\": \"\",\"last_name\": \"\",\"email\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl --request DELETE --url '{{baseUrl}}/api/users/:id'"
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Create Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"users\":[{\"first_name\":\"Alice\",\"last_name\":\"Johnson\",\"email\":\"alice.johnson@example.com\"},{\"first_name\":\"Bob\",\"last_name\":\"Smith\",\"email\":\"bob.smith@example.com\"}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "bulk"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{baseUrl}}/api/users/bulk -H \"Content-Type: application/json\" -d '{\"users\":[{\"first_name\":\"Alice\",\"last_name\":\"Johnson\",\"email\":\"alice.johnson@example.com\"},{\"first_name\":\"Bob\",\"last_name\":\"Smith\",\"email\":\"bob.smith@example.com\"}]}'"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
